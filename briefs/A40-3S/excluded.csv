@@ -1,0 +1,30 @@
+index,rank,score,floor_group,plans,reason,records_infeasible,records_failed_gate,records_not_designed,apartments_blocked,duplicate_of,note
+26,1,17.528,1,c1-f0-g1-o0-strips+c1-f1-g0-o0-strips+c1-f2-g0-o0-strips,duplicate,,,,,25,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+53,3,18.125,2,c2-f0-g0-o1-strips+c2-f1-g0-o1-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+29,4,18.578,1,c1-f0-g1-o0-strips+c1-f1-g1-o0-strips+c1-f2-g0-o0-strips,duplicate,,,,,27,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+30,5,18.721,1,c1-f0-g1-o1-strips+c1-f1-g0-o0-strips+c1-f2-g0-o0-strips,duplicate,,,,,28,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+55,5,19.911,2,c2-f0-g0-o1-strips+c2-f1-g0-o0-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+32,7,19.518,1,c1-f0-g1-o0-strips+c1-f1-g0-o0-strips+c1-f2-g3-o0-strips,duplicate,,,,,31,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+57,7,20.333,2,c2-f0-g0-o0-strips+c2-f1-g2-o0-strips+c2-f2-g1-o0-strips,infeasible,C165,,,1,,
+58,8,20.341,2,c2-f0-g0-o0-strips+c2-f1-g2-o0-strips+c2-f2-g0-o0-strips,infeasible,C165,,,1,,
+8,8,20.673,0,c0-f0-g0-o0-strips+c0-f1-g2-o0-strips+c0-f2-g0-o0-strips,infeasible,C170,,,1,,
+34,9,19.772,1,c1-f0-g1-o1-strips+c1-f1-g1-o0-strips+c1-f2-g0-o0-strips,duplicate,,,,,33,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+109,9,35.827,4,c4-f0-g1-o0-strips+c4-f1-g0-o0-strips+c4-f2-g1-o0-strips,infeasible,C185,,,1,,
+62,12,20.824,2,c2-f0-g0-o1-strips+c2-f1-g2-o0-strips+c2-f2-g0-o0-strips,infeasible,C124|C165,,,2,,
+37,12,21.111,1,c1-f0-g1-o0-strips+c1-f1-g0-o0-strips+c1-f2-g1-o0-strips,duplicate,,,,,36,identical placed apartment rings and types on every storey (E2b placed_sig over all storeys)
+63,13,20.951,2,c2-f0-g1-o0-strips+c2-f1-g2-o0-strips+c2-f2-g1-o0-strips,infeasible,C165,,,1,,
+17,17,23.956,0,c0-f0-g0-o0-strips+c0-f1-g0-o0-strips+c0-f2-g1-o1-strips,infeasible,C226,,,1,,
+92,17,71.575,3,c3-f0-g0-o0-strips+c3-f1-g0-o0-strips+c3-f2-g2-o1-strips,infeasible,C170,,,1,,
+118,18,37.776,4,c4-f0-g2-o0-strips+c4-f1-g0-o0-strips+c4-f2-g1-o0-strips,infeasible,C185,,,1,,
+93,18,71.727,3,c3-f0-g0-o0-strips+c3-f1-g0-o0-strips+c3-f2-g2-o0-strips,infeasible,C170,,,1,,
+69,19,23.285,2,c2-f0-g1-o0-strips+c2-f1-g0-o1-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+119,19,37.984,4,c4-f0-g1-o0-strips+c4-f1-g0-o1-strips+c4-f2-g1-o0-strips,infeasible,C185,,,1,,
+70,20,24.066,2,c2-f0-g0-o1-strips+c2-f1-g2-o1-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+95,20,73.887,3,c3-f0-g0-o1-strips+c3-f1-g0-o0-strips+c3-f2-g2-o1-strips,infeasible,C170,,,1,,
+71,21,24.847,2,c2-f0-g1-o0-strips+c2-f1-g2-o0-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+121,21,39.486,4,c4-f0-g0-o0-strips+c4-f1-g0-o0-strips+c4-f2-g1-o1-strips,infeasible,C124,,,1,,
+96,21,74.038,3,c3-f0-g0-o1-strips+c3-f1-g0-o0-strips+c3-f2-g2-o0-strips,infeasible,C170,,,1,,
+47,22,23.731,1,c1-f0-g3-o0-strips+c1-f1-g0-o0-strips+c1-f2-g1-o0-strips,infeasible,C170,,,1,,
+122,22,40.481,4,c4-f0-g0-o1-strips+c4-f1-g0-o0-strips+c4-f2-g1-o1-strips,infeasible,C124,,,1,,
+73,23,25.373,2,c2-f0-g1-o0-strips+c2-f1-g0-o0-strips+c2-f2-g0-o0-strips,infeasible,C124,,,1,,
+124,24,41.253,4,c4-f0-g0-o0-strips+c4-f1-g0-o1-strips+c4-f2-g1-o0-strips,infeasible,C185,,,1,,

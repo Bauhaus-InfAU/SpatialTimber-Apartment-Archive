@@ -1,0 +1,87 @@
+"""T029 entry point to E12's checker (E13 check13.py with this batch folder's paths) plus the T029 rule R11
+(no apartment entrance into a kitchen, the project lead 2026-10-07): E12's check.py is unchanged, scripts/r11.py wraps its analyse
+and brief in this process, so an R11 failure is printed like any other rule failure.
+
+  python check29.py brief C001
+  python check29.py check ../designs/C001/V1.layout.json [--final]
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+BATCH = os.path.dirname(HERE)
+sys.path.insert(0, r"<documents>\dir2\scripts")
+sys.path.insert(0, r"<documents>\dir3\scripts")
+
+import check  # noqa: E402  (E12, read-only)
+import r11  # noqa: E402  (T029 rule R11)
+
+r11.install(check)
+
+check.SHAPES_JSON = os.path.join(BATCH, "shapes.json")
+check.DESIGNS = os.path.join(BATCH, "designs")
+check.E12 = BATCH  # only used to print paths relative to the batch folder
+
+# H024 phase 2: every submitted drawing with its doors and a provenance event goes to the central design archive
+os.environ["DESIGN_ARCHIVE_DIR"] = r"<documents>\design_archive_A40"  # T032: brief A40-3S writes to design_archive_A40
+sys.path.insert(0, r"<documents>\dir1\scripts")
+try:
+    import archive_hook  # noqa: E402
+    archive_hook.install(check, BATCH)
+except Exception as _e:  # the archive never blocks the designer
+    print(f"(design archive hook not installed: {_e!r})")
+
+
+# ---- A40-3S 5-try cap (the project lead 2026-10-10; T032 scripts_task04/cap5_t04.py): the check tool refuses a NEW drawing beyond the
+# budget in cap.json (written by the driver); re-checking an already checked drawing (e.g. --final) is free.
+import json as _cj  # noqa: E402
+
+_CAP_P = os.path.join(BATCH, "cap.json")
+if os.path.exists(_CAP_P):
+    with open(_CAP_P, encoding="utf-8") as _fh:
+        _CAPS = _cj.load(_fh)["shapes"]
+    _orig_check = check.check
+
+    def _key(g, lg, dr):
+        return _cj.dumps([g, lg, dr or []], sort_keys=True)
+
+    def _capped_check(path, final=False):
+        with open(path, encoding="utf-8") as fh:
+            lay = _cj.load(fh)
+        rid, var = lay.get("shape_id"), lay.get("variant")
+        cap = _CAPS.get(rid)
+        if cap is not None:
+            seen, seen_var = [], []
+            p = os.path.join(BATCH, "designs", str(rid), "checks.jsonl")
+            if os.path.exists(p):
+                with open(p, encoding="utf-8") as fh:
+                    for line in fh:
+                        if line.strip():
+                            e = _cj.loads(line)
+                            k = _key(e.get("grid"), e.get("legend"), e.get("doors"))
+                            if k not in seen:
+                                seen.append(k)
+                                if e.get("variant") == var:
+                                    seen_var.append(k)
+            k = _key(lay.get("grid"), lay.get("legend"), lay.get("doors"))
+            if k not in seen and (len(seen) >= cap["total"] or len(seen_var) >= cap["per_variant"]):
+                print(f"CHECK LIMIT REACHED: {rid} {var} has used its budget of {cap['per_variant']} checked drawings per variant "
+                      f"({len(seen_var)} used for {var}, {len(seen)} of {cap['total']} for the shape). This drawing was NOT checked, "
+                      "logged or saved. Stop drawing for this variant; save your best checked drawing with --final (allowed, it is "
+                      "already checked) and write NOTES.md.")
+                try:  # every refused call is recorded next to checks.jsonl (not a check, not archived)
+                    import datetime as _dt
+                    with open(os.path.join(BATCH, "designs", str(rid), "cap_refused.jsonl"), "a", encoding="utf-8") as fh:
+                        fh.write(_cj.dumps({"time": _dt.datetime.now().isoformat(timespec="seconds"), "variant": var, "final": bool(final),
+                                            "used_variant": len(seen_var), "used_shape": len(seen), "cap": cap}) + "\n")
+                except Exception:
+                    pass
+                sys.exit(3)
+        return _orig_check(path, final)
+
+    check.check = _capped_check
+
+
+if __name__ == "__main__":
+    check.main()

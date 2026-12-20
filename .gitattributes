@@ -1,0 +1,2 @@
+# the archive's files are stored byte for byte (blob names are sha256 of the bytes): no line-ending conversion
+* -text

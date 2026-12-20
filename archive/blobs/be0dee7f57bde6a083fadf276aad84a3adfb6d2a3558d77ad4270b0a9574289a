@@ -1,0 +1,105 @@
+"""T029 H022 entry point: E12's checker with R11 (as check29.py of the V1 batches) plus the alternative report: after
+every `check` it prints the agreement with the existing interiors of the shape (designs/<shape>/references.json) and
+whether the drawing counts as an alternative (valid, score >= 90, agreement < 0.85 to every reference and to the other
+final variant).
+
+  python check29.py brief C001
+  python check29.py check ../designs/C001/V2.layout.json [--final]
+"""
+
+import os
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+BATCH = os.path.dirname(HERE)
+sys.path.insert(0, r"<documents>\dir2\scripts")
+sys.path.insert(0, r"<documents>\dir3\scripts")
+
+import check  # noqa: E402  (E12, read-only)
+import r11  # noqa: E402  (T029 rule R11)
+
+r11.install(check)
+
+check.SHAPES_JSON = os.path.join(BATCH, "shapes.json")
+check.DESIGNS = os.path.join(BATCH, "designs")
+check.E12 = BATCH  # only used to print paths relative to the batch folder
+
+# H024 phase 2: every submitted drawing with its doors and a provenance event goes to the central design archive
+sys.path.insert(0, r"<documents>\dir1\scripts")
+try:
+    import archive_hook  # noqa: E402
+    archive_hook.install(check, BATCH)
+except Exception as _e:  # the archive never blocks the designer
+    print(f"(design archive hook not installed: {_e!r})")
+
+
+
+# ---- H022 alternatives: the design counts only with the gate (score >= 90) and cell agreement < 0.85 to every reference
+import glob as _glob  # noqa: E402
+import json as _json  # noqa: E402
+
+THRESH, GATE = 0.85, 90.0
+
+
+def _flip(lab, sym, W, H):
+    out = []
+    for k in range(W * H):
+        x, y = k % W, k // W
+        if sym in ("mx", "mxy"):
+            x = W - 1 - x
+        if sym in ("my", "mxy"):
+            y = H - 1 - y
+        out.append(lab[y * W + x])
+    return "".join(out)
+
+
+def _alt_report(path, status):
+    with open(path, encoding="utf-8") as fh:
+        lay = _json.load(fh)
+    rid = lay["shape_id"]
+    shape = check.load_shape(rid)
+    W, H = shape["W"], shape["H"]
+    ins = {tuple(c) for c in shape["cells"]}
+    idx = [k for k in range(W * H) if (k % W, k // W) in ins]
+    lab = check.labels_of(shape, lay)
+    with open(os.path.join(BATCH, "designs", rid, "references.json"), encoding="utf-8") as fh:
+        refs = _json.load(fh)
+    syms = refs["symmetries"]
+    agree = lambda a, b: sum(a[k] == b[k] for k in idx) / len(idx)
+    score = status.get("score")
+    ok_valid = bool(status.get("valid"))
+    ok_score = score is not None and score >= GATE
+    lines = ["T029 ALTERNATIVE (all three must pass):",
+             f"  (1) VALID DESIGN (every rule incl. R11, complete furniture): {'PASS' if ok_valid else 'FAIL'}",
+             f"  (2) Furnisher apartment score {score} >= {GATE:g}: {'PASS' if ok_score else 'FAIL'}"]
+    ok_dist = True
+    for ref in refs["references"]:
+        a = max(agree(lab, ref["labels_by_sym"][s]) for s in syms)
+        ok = a < THRESH
+        ok_dist &= ok
+        lines.append(f"  (3) cell agreement with {ref['name']} ({ref['design']}): {a:.3f} (max over mirror images) "
+                     + ("< 0.85 PASS" if ok else ">= 0.85 FAIL: too close to an existing interior; change the organising concept, not a wall"))
+    for f in sorted(_glob.glob(os.path.join(BATCH, "designs", rid, "V*.result.json"))):
+        v = os.path.basename(f).split(".")[0]
+        if v == lay.get("variant"):
+            continue
+        with open(f, encoding="utf-8") as fh:
+            o = _json.load(fh)
+        st = o.get("status") or {}
+        if not (st.get("valid") and (st.get("score") or 0) >= GATE):
+            continue
+        a = max(agree(lab, _flip(o["labels"], s, W, H)) for s in syms)
+        ok = a < THRESH
+        ok_dist &= ok
+        lines.append(f"  (3) cell agreement with your final {v}: {a:.3f} " + ("< 0.85 PASS" if ok else ">= 0.85 FAIL: too close to your other variant"))
+    lines.append(f"ALTERNATIVE ACCEPTED: {'YES' if (ok_valid and ok_score and ok_dist) else 'NO'}")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "check":
+        _st = check.check(sys.argv[2], final="--final" in sys.argv[3:])
+        _alt_report(sys.argv[2], _st or {})
+    else:
+        check.main()

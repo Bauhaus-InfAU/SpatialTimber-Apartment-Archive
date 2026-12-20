@@ -1,0 +1,178 @@
+{
+ "brief_schema": 1,
+ "id": "B30-3S",
+ "version": "v1.0",
+ "description": "Footprint B: 30.0 x 12.5 m, two stair-wrap cores on the north facade, 14 support points (7 per long facade, app rule), 3 storeys, a family-oriented mix.",
+ "outline": {
+  "polygon_m": [
+   [-15, -10],
+   [15, -10],
+   [15, 2.5],
+   [-15, 2.5]
+  ],
+  "width_m": 30,
+  "depth_m": 12.5,
+  "area_m2": 375.0
+ },
+ "grid": {
+  "module_m": 0.625,
+  "origin_m": [-15, -10],
+  "cells_x": 48,
+  "cells_y": 20,
+  "note": "cell (I, J) spans x0 + I*0.625 .. x0 + (I+1)*0.625 and y0 + J*0.625 .. y0 + (J+1)*0.625; node (I, J) is its lower-left corner"
+ },
+ "storeys": 3,
+ "storey_height_m": null,
+ "north": null,
+ "cores": [
+  {
+   "id": "core-1",
+   "type": "stair-wrap",
+   "polygon_m": [
+    [-8.75, -3.75],
+    [-3.75, -3.75],
+    [-3.75, 2.5],
+    [-8.75, 2.5]
+   ]
+  },
+  {
+   "id": "core-2",
+   "type": "stair-wrap",
+   "polygon_m": [
+    [3.75, -3.75],
+    [8.75, -3.75],
+    [8.75, 2.5],
+    [3.75, 2.5]
+   ]
+  }
+ ],
+ "supports": [
+  {
+   "id": "support-1",
+   "x_m": 15,
+   "y_m": 2.5,
+   "node": [48, 20]
+  },
+  {
+   "id": "support-2",
+   "x_m": 8.75,
+   "y_m": 2.5,
+   "node": [38, 20]
+  },
+  {
+   "id": "support-3",
+   "x_m": 3.75,
+   "y_m": 2.5,
+   "node": [30, 20]
+  },
+  {
+   "id": "support-4",
+   "x_m": -3.75,
+   "y_m": 2.5,
+   "node": [18, 20]
+  },
+  {
+   "id": "support-5",
+   "x_m": -8.75,
+   "y_m": 2.5,
+   "node": [10, 20]
+  },
+  {
+   "id": "support-6",
+   "x_m": -15,
+   "y_m": 2.5,
+   "node": [0, 20]
+  },
+  {
+   "id": "support-7",
+   "x_m": 0,
+   "y_m": 2.5,
+   "node": [24, 20]
+  },
+  {
+   "id": "support-8",
+   "x_m": -15,
+   "y_m": -10,
+   "node": [0, 0]
+  },
+  {
+   "id": "support-9",
+   "x_m": 15,
+   "y_m": -10,
+   "node": [48, 0]
+  },
+  {
+   "id": "support-10",
+   "x_m": 8.75,
+   "y_m": -10,
+   "node": [38, 0]
+  },
+  {
+   "id": "support-11",
+   "x_m": 3.75,
+   "y_m": -10,
+   "node": [30, 0]
+  },
+  {
+   "id": "support-12",
+   "x_m": -3.75,
+   "y_m": -10,
+   "node": [18, 0]
+  },
+  {
+   "id": "support-13",
+   "x_m": -8.75,
+   "y_m": -10,
+   "node": [10, 0]
+  },
+  {
+   "id": "support-14",
+   "x_m": 0,
+   "y_m": -10,
+   "node": [24, 0]
+  }
+ ],
+ "mix": {
+  "target_shares_pct": {"1r": 10.0, "2r": 20.0, "3r": 30.0, "4r": 30.0, "5r": 10.0},
+  "solved_counts": {"1r": 1, "2r": 2, "3r": 4, "4r": 3, "5r": 1},
+  "solved_shares_pct": {"1r": 9.09, "2r": 18.18, "3r": 36.36, "4r": 27.27, "5r": 9.09},
+  "solved_net_area_m2": 825.53,
+  "mix_match_solved": 0.9364,
+  "types": [
+   {"name": "1r", "target_area_m2": 33, "min_area_m2": 27, "max_area_m2": 40},
+   {"name": "2r", "target_area_m2": 52, "min_area_m2": 40, "max_area_m2": 60},
+   {"name": "3r", "target_area_m2": 70, "min_area_m2": 60, "max_area_m2": 80},
+   {"name": "4r", "target_area_m2": 93, "min_area_m2": 80, "max_area_m2": 100},
+   {"name": "5r", "target_area_m2": 100, "min_area_m2": 100, "max_area_m2": 115}
+  ],
+  "note": "target shares are the app inputs; solved counts are the app's solveMix result (the whole building); single subdivisions can deviate where the app re-types a unit (plannedAs)"
+ },
+ "quality_gate": {
+  "furnisher": {"apartment_score_min": 90, "every_room_complete": true, "every_room_100": false, "status": "decision D1 = reading (a), the project lead 2026-10-06"},
+  "entrance": {
+   "id": "R11",
+   "entrance_room_types_allowed": ["Corridor", "Living room", "Studio"],
+   "statement": "R11: the apartment entrance door opens into a Corridor, Living room or Studio cell, never into a kitchen of either kind (a separate Kitchen was already excluded by R8; new is that an entrance into an Open kitchen zone fails instead of counting as entering the living room or studio)",
+   "decided": "decision of the project lead 2026-10-07; replaces the earlier reading (2026-10-02) under which an entrance into an Open kitchen zone counted as entering the living room or studio"
+  },
+  "exceptions": {
+   "records": ["C027", "C053"],
+   "file": "gate_exceptions.json",
+   "decided": "the project lead 2026-10-07",
+   "statement": "for the 2-room records C027 and C053 on the 6.25 x 6.25 m square no drawing passed every rule; the best drawing is used although it fails R2 by one cell (open kitchen 5.86 m2, minimum 6.25 m2) and the Furnisher criterion; every affected apartment and variant is flagged (gate_exception)"
+  }
+ },
+ "protection_rule": {"id": "e", "name": "prunable piers", "decided": "the project lead 2026-10-06 (E13 H007)", "statement": "the full stair cores are fixed (core walls whole and every wall edge on a core boundary, also on facade walls); every other piece is a candidate, piers at supports included; guard C0: every support keeps at least one load-bearing storey-0 piece that touches it"},
+ "frozen": {"release": "B30-3S_v1.0", "frozen": "2026-10-09", "internal_id": "task_02", "slug": "task_02_B30x12_3st", "snapshot_manifest_sha256": "c9bb1eaae65d412a7a60f14a6d74dd35129c8d137118071baf999ed0434ceef5", "definition": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json", "definition_sha256": "1f445008c81c30856de299c25788a30fb64f3390fb62b6e304efb3f95f99d953"},
+ "provenance": {
+  "derived_by": "stc.briefs.frozen",
+  "sources": [
+   {"path": "optimizer_tasks_work/optimizer_tasks/task.schema.json", "root": "sources/design_repo", "sha256": "fa6fc9b377503b1cd2b3397c3b042d2b1f2b22757c090ebe0bb4cfc417963e1e", "bytes": 6827, "role": "JSON schema of the frozen definition", "in_snapshot_manifest": true},
+   {"path": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json", "root": "sources/design_repo", "sha256": "1f445008c81c30856de299c25788a30fb64f3390fb62b6e304efb3f95f99d953", "bytes": 6876, "role": "frozen brief definition (T029 task.json)", "in_snapshot_manifest": true},
+   {"path": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.png", "root": "sources/design_repo", "sha256": "2faacb2875b3093545d2c9dac9059ea76c6fa172f0f2a24adcf9ee72de7d1abd", "bytes": 39811, "role": "brief image (release task.png)", "in_snapshot_manifest": true},
+   {"path": "snapshots/B30-3S_v1.0/FROZEN", "root": "sources/design_repo", "sha256": "1105026868e1142ea42589d7d0972fa3cd79d28e2c2a72407cacdc17e29dd79b", "bytes": 275, "role": "freeze record of the snapshot", "in_snapshot_manifest": false},
+   {"path": "snapshots/B30-3S_v1.0/MANIFEST.json", "root": "sources/design_repo", "sha256": "c9bb1eaae65d412a7a60f14a6d74dd35129c8d137118071baf999ed0434ceef5", "bytes": 904919, "role": "snapshot manifest (SHA256 of every frozen file)", "in_snapshot_manifest": false}
+  ],
+  "fields": {"id": "snapshots/B30-3S_v1.0/FROZEN (brief)", "version": "snapshots/B30-3S_v1.0/FROZEN (snapshot B30-3S_v1.0)", "description": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/description", "outline": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/outline", "grid": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/grid", "storeys": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/storeys", "storey_height_m": "not stated in optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json (null)", "north": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/north", "cores": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/cores", "supports": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/supports", "mix": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/mix", "quality_gate": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/quality_gate", "protection_rule": "optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/protection_rule", "frozen": "snapshots/B30-3S_v1.0/FROZEN; optimizer_tasks_work/optimizer_tasks/task_02_B30x12_3st/task.json#/task_id, #/slug"}
+ }
+}

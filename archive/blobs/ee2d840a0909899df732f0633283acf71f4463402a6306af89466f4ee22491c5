@@ -1,0 +1,12 @@
+{
+ "approval": "on-request",
+ "end": "2026-10-02T15:42:28",
+ "model": "gpt-6-astra",
+ "path": "experiments/E12_astra-designed-layouts/codex/run_r2_B.log",
+ "reasoning_effort": "high",
+ "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+ "session_id": "c2a6a6d97de5",
+ "start": "2026-10-02T15:29:51",
+ "tokens": 87171,
+ "tool": "Codex CLI 0.160.0"
+}

@@ -1,0 +1,21 @@
+"""T029 entry point to E12's checker, unchanged (E13 check13.py with this batch folder's paths).
+
+  python check29.py brief C001
+  python check29.py check ../designs/C001/V1.layout.json [--final]
+"""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+BATCH = os.path.dirname(HERE)
+sys.path.insert(0, r"<documents>\dir2\scripts")
+
+import check  # noqa: E402  (E12, read-only)
+
+check.SHAPES_JSON = os.path.join(BATCH, "shapes.json")
+check.DESIGNS = os.path.join(BATCH, "designs")
+check.E12 = BATCH  # only used to print paths relative to the batch folder
+
+if __name__ == "__main__":
+    check.main()

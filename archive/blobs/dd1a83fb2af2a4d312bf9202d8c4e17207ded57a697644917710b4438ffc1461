@@ -1,0 +1,12 @@
+{
+ "approval": "on-request",
+ "end": "2026-10-04T23:48:30",
+ "model": "gpt-6-astra",
+ "path": "experiments/E13_fem-pruning-test-buildings/codex/run_C.log",
+ "reasoning_effort": "high",
+ "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+ "session_id": "6d1ad67d056e",
+ "start": "2026-10-04T23:37:40",
+ "tokens": 79060,
+ "tool": "Codex CLI 0.160.0"
+}

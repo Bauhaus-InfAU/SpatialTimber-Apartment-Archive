@@ -1,0 +1,18 @@
+# The archive repository (SpatialTimber-Archive, H13): archive\ and briefs\ are tracked.
+# rebuildable cache of query-measured placements (decision AR25; stc.archive.cache), never committed
+/cache/
+# run output beside the archive (the relabel record, the stretch index): never committed
+/scratch/
+# derived stores beside the archive files, rebuilt from them (archive_design.md; H209 facts)
+index.sqlite
+facts.sqlite
+facts.sqlite.STOP
+# the side files SQLite leaves beside a store while it writes
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.tmp
+.lock
+__pycache__/
+# derived caches beside the archive (an app's interior index, the stretch index pieces): rebuilt, never committed
+*.pkl
